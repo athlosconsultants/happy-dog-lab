@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Dog Lab — Engineered for the dogs that never switch off</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --white: #FAFAF8;
+  --off-white: #F2F1EE;
+  --charcoal: #1A1A1F;
+  --navy: #12141D;
+  --mid-gray: #6B6B73;
+  --light-gray: #D4D4D8;
+  --accent: #4CAF7D;
+  --accent-dark: #3A8F65;
+  --accent-soft: rgba(76, 175, 125, 0.08);
+  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Instrument Serif', serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --max-w: 1200px;
+}
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--charcoal);
+  background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Utility ── */
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+img { max-width: 100%; display: block; }
+
+/* ── Reveal animations ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+.reveal-d4 { transition-delay: 0.4s; }
+
+/* ── Announcement Bar ── */
+.announcement {
+  background: var(--charcoal);
+  color: var(--white);
+  text-align: center;
+  padding: 10px 24px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+  height: 38px;
+}
+.announcement-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.announcement-message.active { opacity: 1; }
+.announcement span { opacity: 0.5; margin: 0 12px; }
+
+/* ── Nav ── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(250, 250, 248, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  padding: 0 24px;
+}
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+.nav-logo {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--charcoal);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-logo .dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--mid-gray);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--charcoal); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
+  letter-spacing: 0.01em;
+}
+.btn:hover { transform: scale(1.03); }
+.btn:active { transform: scale(0.98); }
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dark); box-shadow: 0 4px 20px rgba(76,175,125,0.3); }
+.btn-secondary {
+  background: transparent;
+  color: var(--charcoal);
+  border: 1.5px solid var(--light-gray);
+}
+.btn-secondary:hover { border-color: var(--charcoal); }
+.btn-dark {
+  background: var(--charcoal);
+  color: #fff;
+}
+.btn-dark:hover { background: #2a2a30; }
+.nav-cta { padding: 10px 20px; font-size: 13px; }
+
+.mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+.mobile-toggle span { display: block; width: 20px; height: 2px; background: var(--charcoal); margin: 4px 0; transition: 0.3s; }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  padding: 100px 24px 120px;
+  overflow: hidden;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 70% 30%, rgba(76,175,125,0.04) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='%23000' stroke-opacity='0.025' stroke-width='0.5' fill='none'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.hero-text { max-width: 560px; }
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(76,175,125,0.15);
+}
+.hero-label .pulse {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.5); }
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5.5vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--charcoal);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-dark);
+}
+.hero-sub {
+  font-size: 17px;
+  color: var(--mid-gray);
+  line-height: 1.7;
+  margin-bottom: 36px;
+  max-width: 480px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.hero-ctas .btn { padding: 16px 28px; font-size: 15px; }
+.trust-badges {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.trust-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mid-gray);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.trust-badge svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+.hero-image {
+  position: relative;
+  aspect-ratio: 4/5;
+  background: var(--charcoal);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.hero-image-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  color: rgba(255,255,255,0.25);
+}
+.hero-image-inner svg { width: 48px; height: 48px; opacity: 0.4; }
+.hero-image-inner span { font-size: 13px; font-weight: 500; opacity: 0.5; text-transform: uppercase; letter-spacing: 0.1em; }
+.hero-float-card {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(0,0,0,0.04);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-float-card .star { color: #F5A623; }
+
+/* ── Problem / Solution ── */
+.problems {
+  padding: 80px 24px;
+  background: var(--navy);
+  border-top: 1px solid rgba(255,255,255,0.04);
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.problems-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.problem-card {
+  background: rgba(255,255,255,0.04);
+  padding: 40px 32px;
+  text-align: center;
+}
+.problem-q {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-style: italic;
+  color: #fff;
+  margin-bottom: 16px;
+}
+.problem-arrow {
+  width: 24px;
+  height: 24px;
+  margin: 0 auto 16px;
+  color: var(--accent);
+}
+.problem-a {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.6;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+/* ── Products ── */
+.products {
+  padding: 120px 24px;
+}
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+.section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--charcoal);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 400;
+}
+.section-subtitle {
+  font-size: 16px;
+  color: var(--mid-gray);
+  margin-top: 16px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.products-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.product-card {
+  background: var(--white);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+.product-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--charcoal);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border-radius: 4px;
+  z-index: 2;
+}
+.product-image {
+  aspect-ratio: 1;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--light-gray);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.product-image svg { width: 40px; height: 40px; opacity: 0.3; }
+.product-image span { font-size: 12px; opacity: 0.4; font-weight: 500; }
+.product-info { padding: 24px; }
+.product-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.product-desc {
+  font-size: 13px;
+  color: var(--mid-gray);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.product-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.product-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--charcoal);
+  letter-spacing: -0.02em;
+}
+.btn-cart {
+  padding: 10px 18px;
+  font-size: 13px;
+}
+.low-stock {
+  font-size: 12px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.low-stock::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 2s infinite;
+}
+
+/* ── Science ── */
+.science {
+  padding: 120px 24px;
+  background: var(--navy);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.science-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(76,175,125,0.06) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23fff' fill-opacity='0.03'/%3E%3C/svg%3E");
+}
+.science .container { position: relative; z-index: 1; }
+.science .section-label { color: var(--accent); }
+.science .section-title { color: #fff; }
+.science .section-subtitle { color: rgba(255,255,255,0.5); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 36px 28px;
+  text-align: center;
+}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 52px);
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.stat-text {
+  font-size: 14px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.science-disclaimer {
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 40px;
+  font-style: italic;
+}
+.science-cta { text-align: center; }
+
+/* ── How It Works ── */
+.how-it-works {
+  padding: 120px 24px;
+}
+.steps-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  counter-reset: step;
+}
+.step {
+  position: relative;
+  counter-increment: step;
+}
+.step-number {
+  font-family: var(--font-display);
+  font-size: 64px;
+  color: var(--off-white);
+  line-height: 1;
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.step-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--charcoal);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.step-desc {
+  font-size: 14px;
+  color: var(--mid-gray);
+  line-height: 1.6;
+}
+.step-line {
+  display: none;
+  position: absolute;
+  top: 32px;
+  right: -24px;
+  width: 48px;
+  height: 1px;
+  background: var(--light-gray);
+}
+
+/* ── Reviews ── */
+.reviews {
+  padding: 120px 24px;
+  background: var(--off-white);
+}
+.reviews-grid {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.review-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  border: 1px solid rgba(0,0,0,0.04);
+}
+.review-stars {
+  color: #F5A623;
+  font-size: 14px;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+.review-text {
+  font-size: 15px;
+  color: var(--charcoal);
+  line-height: 1.65;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.review-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--off-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mid-gray);
+}
+.review-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+.review-breed {
+  font-size: 12px;
+  color: var(--mid-gray);
+}
+.breed-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  margin-top: 4px;
+  border: 1px solid rgba(76,175,125,0.12);
+}
+.trust-bar {
+  text-align: center;
+  font-size: 14px;
+  color: var(--mid-gray);
+  font-weight: 500;
+}
+.trust-bar span { margin: 0 16px; opacity: 0.3; }
+
+/* ── Guarantee ── */
+.guarantee {
+  padding: 80px 24px;
+  background: var(--charcoal);
+  color: #fff;
+}
+.guarantee-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+}
+.guarantee-icon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: var(--accent);
+}
+.guarantee-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 36px);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.guarantee-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Email Capture ── */
+.email-capture {
+  padding: 100px 24px;
+}
+.email-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+.email-inner .section-title { margin-bottom: 12px; }
+.email-inner .section-subtitle { margin-bottom: 32px; }
+.email-form {
+  display: flex;
+  gap: 8px;
+}
+.email-input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 1.5px solid var(--light-gray);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.email-input:focus { border-color: var(--accent); }
+.email-input::placeholder { color: var(--light-gray); }
+
+/* ── Footer ── */
+.footer {
+  padding: 48px 24px;
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.footer-trust {
+  max-width: var(--max-w);
+  margin: 0 auto 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.footer-trust-item {
+  font-size: 13px;
+  color: var(--light-gray);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+.footer-links a {
+  font-size: 13px;
+  color: var(--mid-gray);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--charcoal); }
+.footer-tagline {
+  font-size: 12px;
+  color: var(--light-gray);
+  letter-spacing: 0.03em;
+}
+
+/* ── Mobile Sticky Bar ── */
+.mobile-sticky-bar {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--charcoal);
+  padding: 12px 16px;
+  z-index: 200;
+  transform: translateY(100%);
+  transition: transform 0.4s var(--ease);
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+}
+.mobile-sticky-bar.visible { transform: translateY(0); }
+.mobile-sticky-bar .btn {
+  width: 100%;
+  padding: 16px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+
+/* ── Mobile ── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: block; }
+
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.06);
+  }
+
+  .hero { min-height: auto; padding: 60px 24px 80px; }
+  .hero-content { grid-template-columns: 1fr; gap: 48px; }
+  .hero-text { order: 1; }
+  .hero-image { order: 2; max-width: 400px; margin: 0 auto; }
+  .hero-float-card { left: 8px; bottom: 16px; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+
+  .problems-grid { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .stats-grid { grid-template-columns: 1fr 1fr; max-width: 500px; margin: 0 auto 48px; }
+  .steps-grid { grid-template-columns: 1fr; gap: 32px; max-width: 400px; margin: 0 auto; }
+  .reviews-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .email-form { flex-direction: column; }
+  .footer-inner { flex-direction: column; gap: 20px; text-align: center; }
+  .trust-badges { justify-content: center; }
+  .hero-ctas { justify-content: center; }
+  .hero-text { text-align: center; margin: 0 auto; }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .step-line { display: none !important; }
+  .mobile-sticky-bar { display: block; }
+}
+
+@media (min-width: 901px) {
+  .step:not(:last-child) .step-line { display: block; }
+}
+
+@media (max-width: 480px) {
+  .hero h1 { font-size: 36px; }
+  .announcement { font-size: 10px; padding: 8px 16px; }
+  .trust-badges { gap: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement" id="announcementBar">
+  <div class="announcement-message active">Free UK shipping on orders over £30</div>
+  <div class="announcement-message">Next dispatch: Tomorrow 9am</div>
+  <div class="announcement-message">500+ happy dogs across the UK</div>
+</div>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><span class="dot"></span>Happy Dog Lab</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#products">Collection</a></li>
+      <li><a href="#science">Science</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#products" class="btn btn-primary nav-cta">Shop Now</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-label reveal"><span class="pulse"></span>Science-Backed Enrichment</div>
+      <h1 class="reveal reveal-d1">You Leave. They Wait. <em>All Day.</em></h1>
+      <p class="hero-sub reveal reveal-d2">You know the guilt. The scratched doors, the chewed cushions — that's not bad behaviour. It's a bored, under-stimulated brain with nothing to do for 8 hours. Happy Dog Lab gives them something that actually works while you can't be there.</p>
+      <div class="hero-ctas reveal reveal-d3">
+        <a href="#products" class="btn btn-primary">Give Them Better Days — £19.99</a>
+        <a href="#science" class="btn btn-secondary">See The Science</a>
+      </div>
+      <div class="trust-badges reveal reveal-d4">
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>
+          Vet Approved
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Drug-Free Enrichment
+        </div>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Ships in 24hrs
+        </div>
+      </div>
+    </div>
+    <div class="hero-image reveal reveal-d2">
+      <div class="hero-image-inner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Product Photography</span>
+      </div>
+      <div class="hero-float-card">
+        <span class="star">★★★★★</span>
+        <span>"I finally leave without guilt"</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem / Solution -->
+<section class="problems">
+  <div class="problems-grid">
+    <div class="problem-card reveal">
+      <div class="problem-q">"Can't switch off?"</div>
+      <svg class="problem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <p class="problem-a">Enrichment targets the brain, not just the body</p>
+    </div>
+    <div class="problem-card reveal reveal-d1">
+      <div class="problem-q">"Destroys everything?"</div>
+      <svg class="problem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <p class="problem-a">Foraging toys redirect destructive instincts</p>
+    </div>
+    <div class="problem-card reveal reveal-d2">
+      <div class="problem-q">"Ignored every toy?"</div>
+      <svg class="problem-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+      <p class="problem-a">Treat-dispensing mechanics hold attention 3× longer</p>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products" id="products">
+  <div class="section-header">
+    <div class="section-label reveal">The Collection</div>
+    <h2 class="section-title reveal reveal-d1">The Lab Collection</h2>
+    <p class="section-subtitle reveal reveal-d2">You can't be there all day. These can.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card reveal">
+      <div class="product-badge">Bestseller</div>
+      <div class="product-image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Product image</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Roller</h3>
+        <p class="product-desc">Treat-dispensing enrichment toy. Variable difficulty. Activates foraging instinct.</p>
+        <div class="product-bottom">
+          <span class="product-price">£19.99</span>
+          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+        </div>
+        <div class="low-stock">Only 8 left in stock</div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-d1">
+      <div class="product-badge">New</div>
+      <div class="product-image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Product image</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Pulse</h3>
+        <p class="product-desc">Mimics prey movement to activate the chase instinct. Designed for dogs that never stop hunting.</p>
+        <div class="product-bottom">
+          <span class="product-price">£19.99</span>
+          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+        </div>
+        <div class="low-stock">Only 5 left in stock</div>
+      </div>
+    </div>
+    <div class="product-card reveal reveal-d2">
+      <div class="product-badge">Most Popular</div>
+      <div class="product-image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Product image</span>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Lab Bundle</h3>
+        <p class="product-desc">Complete enrichment protocol. Both toys plus a progressive difficulty guide.</p>
+        <div class="product-bottom">
+          <span class="product-price">£44.99</span>
+          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+        </div>
+        <div class="low-stock">Only 3 left in stock</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Science -->
+<section class="science" id="science">
+  <div class="science-bg"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label reveal">The Research</div>
+      <h2 class="section-title reveal reveal-d1">Why Mental Enrichment<br>Isn't Optional</h2>
+      <p class="section-subtitle reveal reveal-d2">The guilt you feel isn't irrational. Here's what the research says is actually happening.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number" data-target="73">0%</div>
+        <p class="stat-text">of destructive behaviour is linked to cognitive under-stimulation</p>
+      </div>
+      <div class="stat-card reveal reveal-d1">
+        <div class="stat-number" data-target="15" data-suffix=" min">0 min</div>
+        <p class="stat-text">of enrichment equals 1 hour of physical exercise for cognitive load</p>
+      </div>
+      <div class="stat-card reveal reveal-d2">
+        <div class="stat-number" data-target="3" data-suffix="×">0×</div>
+        <p class="stat-text">longer engagement when the seeking system — the brain's primary reward circuit — is activated</p>
+      </div>
+      <div class="stat-card reveal reveal-d3">
+        <div class="stat-number" data-target="89">0%</div>
+        <p class="stat-text">of owners report reduced destructive behaviour within 3 weeks of consistent enrichment use</p>
+      </div>
+    </div>
+    <p class="science-disclaimer reveal">Based on published veterinary behavioural research</p>
+    <div class="science-cta reveal">
+      <a href="#products" class="btn btn-primary">Shop The Collection</a>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works" id="how">
+  <div class="section-header">
+    <div class="section-label reveal">Protocol</div>
+    <h2 class="section-title reveal reveal-d1">How It Works</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-number">01</div>
+      <h3 class="step-title">Choose your protocol</h3>
+      <p class="step-desc">Select a single toy or the complete bundle based on your dog's energy profile and destructive tendencies.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step reveal reveal-d1">
+      <div class="step-number">02</div>
+      <h3 class="step-title">Introduce during calm periods</h3>
+      <p class="step-desc">Present the toy when your dog is relaxed — not hyper. This creates a positive association with focused, low-arousal engagement.</p>
+      <div class="step-line"></div>
+    </div>
+    <div class="step reveal reveal-d2">
+      <div class="step-number">03</div>
+      <h3 class="step-title">Monitor and increase difficulty</h3>
+      <p class="step-desc">Observe engagement duration. As your dog adapts, increase the challenge level to maintain cognitive demand.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews" id="reviews">
+  <div class="section-header">
+    <div class="section-label reveal">Testimonials</div>
+    <h2 class="section-title reveal reveal-d1">From The Community</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I used to dread leaving for work. Archie would howl, scratch the door, destroy the post. Two weeks with The Roller and I actually leave the house without guilt."</p>
+      <div class="review-author">
+        <div class="review-avatar">SM</div>
+        <div>
+          <div class="review-name">Sarah M.</div>
+          <div class="review-breed">Vizsla owner</div>
+          <div class="breed-badge">🐕 Vizsla</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I checked my Ring camera at lunch and she was still working on it. First time in two years I haven't come home to something chewed. I cried."</p>
+      <div class="review-author">
+        <div class="review-avatar">JT</div>
+        <div>
+          <div class="review-name">James T.</div>
+          <div class="review-breed">Border Collie owner</div>
+          <div class="breed-badge">🐕 Border Collie</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal reveal-d2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We were genuinely considering rehoming her because the separation anxiety was so bad. The bundle gave her something to do. She's a different dog. We're a different family."</p>
+      <div class="review-author">
+        <div class="review-avatar">LR</div>
+        <div>
+          <div class="review-name">Laura R.</div>
+          <div class="review-breed">Springer Spaniel owner</div>
+          <div class="breed-badge">🐕 Springer Spaniel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="trust-bar reveal">
+    4.8★ Average Rating <span>|</span> 500+ Happy Dogs <span>|</span> UK Owned &amp; Operated
+  </div>
+</section>
+
+<!-- Guarantee -->
+<section class="guarantee">
+  <div class="guarantee-inner reveal">
+    <div class="guarantee-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+    </div>
+    <h2 class="guarantee-title">The Happy Dog Lab Promise</h2>
+    <p class="guarantee-text">If your dog doesn't engage with the toy within 14 days, we'll send a replacement free. No returns. No hassle. You've already done the hard part — you showed up for them.</p>
+  </div>
+</section>
+
+<!-- Email Capture -->
+<section class="email-capture" id="join">
+  <div class="email-inner">
+    <div class="section-label reveal">Newsletter</div>
+    <h2 class="section-title reveal reveal-d1">Join The Lab</h2>
+    <p class="section-subtitle reveal reveal-d2">Weekly enrichment protocols, behaviour science, and the things no one tells you about leaving your dog alone.</p>
+    <div class="email-form reveal reveal-d3">
+      <input type="email" class="email-input" placeholder="Enter your email address">
+      <button class="btn btn-primary">Join The Lab</button>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<!-- Mobile Sticky Bar -->
+<div class="mobile-sticky-bar" id="mobileStickyBar">
+  <a href="#products" class="btn btn-primary">Start Enriching — £19.99</a>
+</div>
+
+<footer class="footer">
+  <div class="footer-trust">
+    <span class="footer-trust-item">🔒 Secure Checkout</span>
+    <span class="footer-trust-item">🇬🇧 UK Owned</span>
+    <span class="footer-trust-item">📦 Ships in 24hrs</span>
+    <span class="footer-trust-item">↩ 14-Day Guarantee</span>
+  </div>
+  <div class="footer-inner">
+    <a href="#" class="nav-logo"><span class="dot"></span>Happy Dog Lab</a>
+    <ul class="footer-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#science">Science</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+    <span class="footer-tagline">Designed in the UK. Engineered for dogs.</span>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+document.getElementById('mobileToggle').addEventListener('click', function() {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Stat counter animation
+const statObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || '%';
+      let current = 0;
+      const increment = target / 40;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current) + suffix;
+      }, 30);
+      statObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-number').forEach(el => statObserver.observe(el));
+
+// Close mobile nav on link click
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  });
+});
+
+// Rotating announcement bar
+(function() {
+  const messages = document.querySelectorAll('.announcement-message');
+  let current = 0;
+  setInterval(() => {
+    messages[current].classList.remove('active');
+    current = (current + 1) % messages.length;
+    messages[current].classList.add('active');
+  }, 4000);
+})();
+
+// Mobile sticky bar — appears after hero, hides at products
+(function() {
+  const bar = document.getElementById('mobileStickyBar');
+  const hero = document.getElementById('hero');
+  const products = document.getElementById('products');
+  if (!bar || !hero || !products) return;
+
+  function checkSticky() {
+    if (window.innerWidth > 900) {
+      bar.classList.remove('visible');
+      return;
+    }
+    const heroBottom = hero.getBoundingClientRect().bottom;
+    const productsTop = products.getBoundingClientRect().top;
+    const windowH = window.innerHeight;
+    if (heroBottom < 0 && productsTop > windowH * 0.5) {
+      bar.classList.add('visible');
+    } else {
+      bar.classList.remove('visible');
+    }
+  }
+
+  window.addEventListener('scroll', checkSticky, { passive: true });
+  window.addEventListener('resize', checkSticky, { passive: true });
+})();
+</script>
+
+</body>
+</html>
