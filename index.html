@@ -7,167 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/shared.css">
 <style>
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --white: #FAFAF8;
-  --off-white: #F2F1EE;
-  --charcoal: #1A1A1F;
-  --navy: #12141D;
-  --mid-gray: #6B6B73;
-  --light-gray: #D4D4D8;
-  --accent: #4CAF7D;
-  --accent-dark: #3A8F65;
-  --accent-soft: rgba(76, 175, 125, 0.08);
-  --font-body: 'DM Sans', sans-serif;
-  --font-display: 'Instrument Serif', serif;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --max-w: 1200px;
-}
-
-html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-
-body {
-  font-family: var(--font-body);
-  color: var(--charcoal);
-  background: var(--white);
-  line-height: 1.6;
-  overflow-x: hidden;
-}
-
-/* ── Utility ── */
-.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-img { max-width: 100%; display: block; }
-
-/* ── Reveal animations ── */
-.reveal {
-  opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
-}
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal-d1 { transition-delay: 0.1s; }
-.reveal-d2 { transition-delay: 0.2s; }
-.reveal-d3 { transition-delay: 0.3s; }
-.reveal-d4 { transition-delay: 0.4s; }
-
-/* ── Announcement Bar ── */
-.announcement {
-  background: var(--charcoal);
-  color: var(--white);
-  text-align: center;
-  padding: 10px 24px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 500;
-  position: relative;
-  overflow: hidden;
-  height: 38px;
-}
-.announcement-message {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-}
-.announcement-message.active { opacity: 1; }
-.announcement span { opacity: 0.5; margin: 0 12px; }
-
-/* ── Nav ── */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(250, 250, 248, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(0,0,0,0.05);
-  padding: 0 24px;
-}
-.nav-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  height: 64px;
-}
-.nav-logo {
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--charcoal);
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.nav-logo .dot {
-  width: 8px; height: 8px;
-  background: var(--accent);
-  border-radius: 50%;
-  display: inline-block;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  list-style: none;
-}
-.nav-links a {
-  text-decoration: none;
-  color: var(--mid-gray);
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--charcoal); }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s;
-  letter-spacing: 0.01em;
-}
-.btn:hover { transform: scale(1.03); }
-.btn:active { transform: scale(0.98); }
-.btn-primary {
-  background: var(--accent);
-  color: #fff;
-}
-.btn-primary:hover { background: var(--accent-dark); box-shadow: 0 4px 20px rgba(76,175,125,0.3); }
-.btn-secondary {
-  background: transparent;
-  color: var(--charcoal);
-  border: 1.5px solid var(--light-gray);
-}
-.btn-secondary:hover { border-color: var(--charcoal); }
-.btn-dark {
-  background: var(--charcoal);
-  color: #fff;
-}
-.btn-dark:hover { background: #2a2a30; }
-.nav-cta { padding: 10px 20px; font-size: 13px; }
-
-.mobile-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
-.mobile-toggle span { display: block; width: 20px; height: 2px; background: var(--charcoal); margin: 4px 0; transition: 0.3s; }
-
 /* ── Hero ── */
 .hero {
   position: relative;
@@ -427,6 +268,7 @@ img { max-width: 100%; display: block; }
   gap: 8px;
   color: var(--light-gray);
   border-bottom: 1px solid rgba(0,0,0,0.04);
+  text-decoration: none;
 }
 .product-image svg { width: 40px; height: 40px; opacity: 0.3; }
 .product-image span { font-size: 12px; opacity: 0.4; font-weight: 500; }
@@ -936,48 +778,48 @@ img { max-width: 100%; display: block; }
   <div class="products-grid">
     <div class="product-card reveal">
       <div class="product-badge">Bestseller</div>
-      <div class="product-image">
+      <a href="/products/roller.html" class="product-image">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         <span>Product image</span>
-      </div>
+      </a>
       <div class="product-info">
-        <h3 class="product-name">The Roller</h3>
+        <h3 class="product-name"><a href="/products/roller.html" style="text-decoration:none;color:inherit;">The Roller</a></h3>
         <p class="product-desc">Treat-dispensing enrichment toy. Variable difficulty. Activates foraging instinct.</p>
         <div class="product-bottom">
           <span class="product-price">£19.99</span>
-          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+          <button onclick="buyProduct('roller')" class="btn btn-primary btn-cart">Add to Cart</button>
         </div>
         <div class="low-stock">Only 8 left in stock</div>
       </div>
     </div>
     <div class="product-card reveal reveal-d1">
       <div class="product-badge">New</div>
-      <div class="product-image">
+      <a href="/products/pulse.html" class="product-image">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         <span>Product image</span>
-      </div>
+      </a>
       <div class="product-info">
-        <h3 class="product-name">The Pulse</h3>
+        <h3 class="product-name"><a href="/products/pulse.html" style="text-decoration:none;color:inherit;">The Pulse</a></h3>
         <p class="product-desc">Mimics prey movement to activate the chase instinct. Designed for dogs that never stop hunting.</p>
         <div class="product-bottom">
           <span class="product-price">£19.99</span>
-          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+          <button onclick="buyProduct('pulse')" class="btn btn-primary btn-cart">Add to Cart</button>
         </div>
         <div class="low-stock">Only 5 left in stock</div>
       </div>
     </div>
     <div class="product-card reveal reveal-d2">
       <div class="product-badge">Most Popular</div>
-      <div class="product-image">
+      <a href="/products/bundle.html" class="product-image">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
         <span>Product image</span>
-      </div>
+      </a>
       <div class="product-info">
-        <h3 class="product-name">The Lab Bundle</h3>
+        <h3 class="product-name"><a href="/products/bundle.html" style="text-decoration:none;color:inherit;">The Lab Bundle</a></h3>
         <p class="product-desc">Complete enrichment protocol. Both toys plus a progressive difficulty guide.</p>
         <div class="product-bottom">
           <span class="product-price">£44.99</span>
-          <a href="#" class="btn btn-primary btn-cart">Add to Cart</a>
+          <button onclick="buyProduct('bundle')" class="btn btn-primary btn-cart">Add to Cart</button>
         </div>
         <div class="low-stock">Only 3 left in stock</div>
       </div>
@@ -1122,7 +964,7 @@ img { max-width: 100%; display: block; }
 <!-- Footer -->
 <!-- Mobile Sticky Bar -->
 <div class="mobile-sticky-bar" id="mobileStickyBar">
-  <a href="#products" class="btn btn-primary">Start Enriching — £19.99</a>
+  <button onclick="buyProduct('roller')" class="btn btn-primary">Start Enriching — £19.99</button>
 </div>
 
 <footer class="footer">
@@ -1146,6 +988,26 @@ img { max-width: 100%; display: block; }
 </footer>
 
 <script>
+// Buy product — initiates Stripe Checkout
+async function buyProduct(productId, quantity = 1) {
+  const btn = event.target;
+  btn.textContent = 'Loading...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ productId, quantity })
+    });
+    const data = await res.json();
+    window.location.href = data.url;
+  } catch (err) {
+    btn.textContent = 'Add to Cart';
+    btn.disabled = false;
+    alert('Something went wrong. Please try again.');
+  }
+}
+
 // Mobile nav toggle
 document.getElementById('mobileToggle').addEventListener('click', function() {
   document.getElementById('navLinks').classList.toggle('open');
