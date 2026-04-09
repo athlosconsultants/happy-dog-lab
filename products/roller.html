@@ -8,357 +8,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/shared.css">
-<style>
-/* ── Product Page Layout ── */
-.product-hero {
-  padding: 60px 24px 80px;
-}
-.product-hero-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 55fr 45fr;
-  gap: 80px;
-  align-items: start;
-}
-
-/* ── Breadcrumb ── */
-.breadcrumb {
-  font-size: 13px;
-  color: var(--mid-gray);
-  margin-bottom: 32px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.breadcrumb a {
-  color: var(--mid-gray);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-.breadcrumb a:hover { color: var(--charcoal); }
-.breadcrumb-sep { opacity: 0.4; }
-
-/* ── Product Gallery ── */
-.product-gallery {}
-.product-gallery-main {
-  aspect-ratio: 4/5;
-  background: var(--charcoal);
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 12px;
-  color: rgba(255,255,255,0.25);
-}
-.product-gallery-main svg { width: 56px; height: 56px; opacity: 0.3; }
-.product-gallery-main span { font-size: 12px; font-weight: 500; opacity: 0.4; text-transform: uppercase; letter-spacing: 0.1em; }
-
-/* ── Product Info Column ── */
-.product-info-col {}
-.product-badge-inline {
-  display: inline-block;
-  background: var(--charcoal);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 5px 12px;
-  border-radius: 4px;
-  margin-bottom: 20px;
-}
-.product-title {
-  font-family: var(--font-display);
-  font-size: clamp(32px, 4vw, 48px);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--charcoal);
-  margin-bottom: 12px;
-  font-weight: 400;
-}
-.product-tagline {
-  font-size: 17px;
-  color: var(--mid-gray);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-.product-rating {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 28px;
-}
-.product-rating-stars { color: #F5A623; font-size: 15px; letter-spacing: 2px; }
-.product-rating-count { font-size: 13px; color: var(--mid-gray); font-weight: 500; }
-.product-price-block {
-  margin-bottom: 28px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
-}
-.product-price-display {
-  font-size: 36px;
-  font-weight: 700;
-  color: var(--charcoal);
-  letter-spacing: -0.03em;
-  line-height: 1;
-}
-.product-price-note {
-  font-size: 13px;
-  color: var(--mid-gray);
-  margin-top: 6px;
-}
-.qty-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--charcoal);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
-.quantity-selector {
-  display: flex;
-  align-items: center;
-  gap: 0;
-  margin-bottom: 16px;
-  width: fit-content;
-  border: 1.5px solid var(--light-gray);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.qty-btn {
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 20px;
-  color: var(--charcoal);
-  font-weight: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-  font-family: var(--font-body);
-}
-.qty-btn:hover { background: var(--off-white); }
-.qty-input {
-  width: 52px;
-  height: 44px;
-  border: none;
-  border-left: 1.5px solid var(--light-gray);
-  border-right: 1.5px solid var(--light-gray);
-  text-align: center;
-  font-size: 15px;
-  font-weight: 600;
-  font-family: var(--font-body);
-  color: var(--charcoal);
-  background: #fff;
-  outline: none;
-  -moz-appearance: textfield;
-}
-.qty-input::-webkit-outer-spin-button,
-.qty-input::-webkit-inner-spin-button { -webkit-appearance: none; }
-.btn-add-cart {
-  width: 100%;
-  padding: 18px 24px;
-  font-size: 16px;
-  border-radius: 8px;
-  margin-bottom: 20px;
-}
-.product-trust-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.product-trust-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  color: var(--mid-gray);
-  font-weight: 500;
-}
-.product-trust-item svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
-
-/* ── Description Section ── */
-.product-description {
-  padding: 80px 24px;
-  background: var(--off-white);
-}
-.product-description-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 80px;
-  align-items: start;
-}
-.desc-header {}
-.desc-header .section-label { display: block; margin-bottom: 12px; }
-.desc-header h2 {
-  font-family: var(--font-display);
-  font-size: clamp(28px, 3vw, 38px);
-  color: var(--charcoal);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 400;
-}
-.desc-content p {
-  font-size: 16px;
-  color: var(--mid-gray);
-  line-height: 1.75;
-  margin-bottom: 20px;
-}
-.desc-content p:last-child { margin-bottom: 0; }
-
-/* ── Science Callout ── */
-.science-callout {
-  background: var(--navy);
-  padding: 80px 24px;
-  position: relative;
-  overflow: hidden;
-}
-.science-callout-bg {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 80% 50%, rgba(76,175,125,0.06) 0%, transparent 50%),
-    url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='0.5' fill='%23fff' fill-opacity='0.03'/%3E%3C/svg%3E");
-}
-.science-callout-inner {
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-.science-callout-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent);
-  margin-bottom: 32px;
-  display: block;
-}
-.science-callout-quote {
-  font-family: var(--font-display);
-  font-size: clamp(22px, 3vw, 32px);
-  color: #fff;
-  line-height: 1.4;
-  font-style: italic;
-  letter-spacing: -0.01em;
-}
-.science-callout-quote em {
-  color: var(--accent);
-  font-style: normal;
-}
-
-/* ── Product Reviews ── */
-.product-reviews {
-  padding: 80px 24px;
-}
-.product-reviews-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-}
-.product-reviews-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 48px;
-}
-
-/* ── Related Products ── */
-.related-products {
-  padding: 80px 24px;
-  background: var(--off-white);
-}
-.related-inner {
-  max-width: var(--max-w);
-  margin: 0 auto;
-}
-.related-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 48px;
-}
-.related-card {
-  background: #fff;
-  border: 1px solid rgba(0,0,0,0.06);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
-}
-.related-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.08);
-}
-.related-image {
-  aspect-ratio: 16/9;
-  background: var(--off-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 8px;
-  color: var(--light-gray);
-  border-bottom: 1px solid rgba(0,0,0,0.04);
-  text-decoration: none;
-}
-.related-image svg { width: 32px; height: 32px; opacity: 0.3; }
-.related-image span { font-size: 11px; opacity: 0.4; font-weight: 500; }
-.related-info { padding: 20px 24px 24px; }
-.related-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--charcoal);
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-.related-desc {
-  font-size: 13px;
-  color: var(--mid-gray);
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-.related-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.related-price {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--charcoal);
-  letter-spacing: -0.02em;
-}
-.btn-related { padding: 10px 18px; font-size: 13px; }
-
-/* ── Mobile ── */
-@media (max-width: 900px) {
-  .product-hero-inner { grid-template-columns: 1fr; gap: 40px; }
-  .product-description-inner { grid-template-columns: 1fr; gap: 40px; }
-  .product-reviews-grid { grid-template-columns: 1fr; }
-  .related-grid { grid-template-columns: 1fr; }
-  .product-hero { padding: 40px 24px 60px; }
-}
-@media (max-width: 480px) {
-  .product-title { font-size: 30px; }
-}
-</style>
 </head>
 <body>
 
 <!-- Announcement Bar -->
 <div class="announcement" id="announcementBar">
   <div class="announcement-message active">Free UK shipping on orders over £30</div>
-  <div class="announcement-message">Next dispatch: Tomorrow 9am</div>
+  <div class="announcement-message">Next dispatch: tomorrow 9am</div>
   <div class="announcement-message">500+ happy dogs across the UK</div>
 </div>
 
@@ -366,15 +22,12 @@
 <nav class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo"><span class="dot"></span>Happy Dog Lab</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="/#products">Collection</a></li>
-      <li><a href="/#science">Science</a></li>
-      <li><a href="/#reviews">Reviews</a></li>
-      <li><a href="/#products" class="btn btn-primary nav-cta">Shop Now</a></li>
-    </ul>
-    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-center">
+      <a href="/#science">The Science</a>
+    </div>
+    <div class="nav-right">
+      <button onclick="buyProduct('roller', +document.getElementById('qty').value)" class="btn-nav">Shop — £19.99</button>
+    </div>
   </div>
 </nav>
 
@@ -386,7 +39,7 @@
     <div class="product-gallery reveal">
       <div class="product-gallery-main">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-        <span>Product Photography</span>
+        <span>Product photography</span>
       </div>
     </div>
 
@@ -445,7 +98,7 @@
 <section class="product-description">
   <div class="product-description-inner">
     <div class="desc-header reveal">
-      <span class="section-label">About</span>
+      <span class="desc-label">About</span>
       <h2>Built for the canine brain</h2>
     </div>
     <div class="desc-content reveal reveal-d1">
@@ -459,9 +112,7 @@
 
 <!-- Science Callout -->
 <section class="science-callout">
-  <div class="science-callout-bg"></div>
   <div class="science-callout-inner reveal">
-    <span class="science-callout-label">The Research</span>
     <p class="science-callout-quote">"Foraging behaviour activates the seeking system — the brain's primary reward circuit. Dogs engaged in foraging show <em>73% lower cortisol levels</em> than those without structured enrichment."</p>
   </div>
 </section>
@@ -469,33 +120,22 @@
 <!-- Reviews -->
 <section class="product-reviews">
   <div class="product-reviews-inner">
-    <div class="section-header" style="text-align:left; margin-bottom:0;">
-      <div class="section-label reveal">What owners say</div>
-      <h2 class="section-title reveal reveal-d1">Verified Reviews</h2>
-    </div>
+    <h2 class="product-reviews-heading reveal">What owners say.</h2>
     <div class="product-reviews-grid">
       <div class="review-card reveal reveal-d1">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"I used to dread leaving for work. Archie would howl, scratch the door, destroy the post. Two weeks with The Roller and I actually leave the house without guilt. He's working on that thing when I check the camera at lunch."</p>
         <div class="review-author">
-          <div class="review-avatar">SM</div>
-          <div>
-            <div class="review-name">Sarah M.</div>
-            <div class="review-breed">Vizsla owner · Verified Purchase</div>
-            <div class="breed-badge">🐕 Vizsla</div>
-          </div>
+          <span class="review-author-emoji">🐕</span>
+          <span class="review-author-name">Sarah M. — Vizsla · Verified Purchase</span>
         </div>
       </div>
       <div class="review-card reveal reveal-d2">
         <div class="review-stars">★★★★★</div>
         <p class="review-text">"I checked my Ring camera at lunch and she was still working on it. First time in two years I haven't come home to something chewed. I cried. The Roller has completely changed our mornings."</p>
         <div class="review-author">
-          <div class="review-avatar">JT</div>
-          <div>
-            <div class="review-name">James T.</div>
-            <div class="review-breed">Border Collie owner · Verified Purchase</div>
-            <div class="breed-badge">🐕 Border Collie</div>
-          </div>
+          <span class="review-author-emoji">🐕</span>
+          <span class="review-author-name">James T. — Border Collie · Verified Purchase</span>
         </div>
       </div>
     </div>
@@ -505,10 +145,8 @@
 <!-- Related Products -->
 <section class="related-products">
   <div class="related-inner">
-    <div class="section-header" style="text-align:left; margin-bottom:0;">
-      <div class="section-label reveal">Complete the protocol</div>
-      <h2 class="section-title reveal reveal-d1">You Might Also Need</h2>
-    </div>
+    <div class="related-heading reveal">Complete the protocol</div>
+    <h2 class="related-subheading reveal reveal-d1">You might also need.</h2>
     <div class="related-grid">
       <div class="related-card reveal reveal-d1">
         <a href="/products/pulse.html" class="related-image">
@@ -516,7 +154,7 @@
           <span>Product image</span>
         </a>
         <div class="related-info">
-          <div class="related-name"><a href="/products/pulse.html" style="text-decoration:none;color:inherit;">The Pulse</a></div>
+          <div class="related-name"><a href="/products/pulse.html">The Pulse</a></div>
           <p class="related-desc">Smart interactive ball. Mimics prey movement to activate the chase instinct.</p>
           <div class="related-bottom">
             <span class="related-price">£19.99</span>
@@ -530,7 +168,7 @@
           <span>Product image</span>
         </a>
         <div class="related-info">
-          <div class="related-name"><a href="/products/bundle.html" style="text-decoration:none;color:inherit;">The Lab Bundle</a></div>
+          <div class="related-name"><a href="/products/bundle.html">The Lab Bundle</a></div>
           <p class="related-desc">Complete enrichment protocol. Both toys plus a progressive difficulty guide PDF.</p>
           <div class="related-bottom">
             <span class="related-price">£44.99</span>
@@ -544,24 +182,19 @@
 
 <!-- Mobile Sticky Bar -->
 <div class="mobile-sticky-bar" id="mobileStickyBar">
-  <button onclick="buyProduct('roller', +document.getElementById('qty').value)" class="btn btn-primary">Add to Cart — £19.99</button>
+  <div class="product-sticky-inner">
+    <button onclick="buyProduct('roller', +document.getElementById('qty').value)" class="btn btn-primary">Add to Cart — £19.99</button>
+  </div>
 </div>
 
 <!-- Footer -->
 <footer class="footer">
-  <div class="footer-trust">
-    <span class="footer-trust-item">🔒 Secure Checkout</span>
-    <span class="footer-trust-item">🇬🇧 UK Owned</span>
-    <span class="footer-trust-item">📦 Ships in 24hrs</span>
-    <span class="footer-trust-item">↩ 14-Day Guarantee</span>
-  </div>
   <div class="footer-inner">
     <a href="/" class="nav-logo"><span class="dot"></span>Happy Dog Lab</a>
     <ul class="footer-links">
       <li><a href="/#products">Shop</a></li>
       <li><a href="/#science">Science</a></li>
       <li><a href="/#reviews">Reviews</a></li>
-      <li><a href="/">Contact</a></li>
       <li><a href="/">Privacy</a></li>
     </ul>
     <span class="footer-tagline">Designed in the UK. Engineered for dogs.</span>
@@ -569,9 +202,9 @@
 </footer>
 
 <script>
-// Buy product — initiates Stripe Checkout
 async function buyProduct(productId, quantity = 1) {
   const btn = event.target;
+  const original = btn.textContent;
   btn.textContent = 'Loading...';
   btn.disabled = true;
   try {
@@ -583,25 +216,18 @@ async function buyProduct(productId, quantity = 1) {
     const data = await res.json();
     window.location.href = data.url;
   } catch (err) {
-    btn.textContent = 'Add to Cart';
+    btn.textContent = original;
     btn.disabled = false;
     alert('Something went wrong. Please try again.');
   }
 }
 
-// Quantity selector
 function adjustQty(delta) {
   const input = document.getElementById('qty');
   const newVal = Math.max(1, Math.min(10, parseInt(input.value) + delta));
   input.value = newVal;
 }
 
-// Mobile nav toggle
-document.getElementById('mobileToggle').addEventListener('click', function() {
-  document.getElementById('navLinks').classList.toggle('open');
-});
-
-// Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -609,14 +235,6 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// Close mobile nav on link click
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.getElementById('navLinks').classList.remove('open');
-  });
-});
-
-// Rotating announcement bar
 (function() {
   const messages = document.querySelectorAll('.announcement-message');
   let current = 0;
@@ -627,7 +245,6 @@ document.querySelectorAll('.nav-links a').forEach(link => {
   }, 4000);
 })();
 
-// Mobile sticky bar — show after scrolling past product info
 (function() {
   const bar = document.getElementById('mobileStickyBar');
   if (!bar) return;
